@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amiga Custom ROM Builder — M0IVQ project details.">
+<title>M0IVQ | Amiga Custom ROM Builder</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#192538;--text:#e8eef7;--muted:#b5c3d6;--accent:#8ed5ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}header,main,footer{max-width:1050px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #35435a}a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:12px 0}h2{line-height:1.2}p{margin:12px 0} .muted,figcaption{color:var(--muted)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:32px 0}.panel{background:var(--panel);border:1px solid #35435a;border-radius:12px;padding:22px;margin:18px 0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.button{display:inline-block;padding:10px 16px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:600}.primary{background:var(--accent);color:#101827}figure{margin:0}img{width:100%;height:auto;border-radius:8px}figcaption{font-size:.85rem}pre{overflow:auto;background:#0b1220;padding:16px;border-radius:6px}code{font-family:ui-monospace,monospace}li{margin:7px 0}footer{border-top:1px solid #35435a;color:var(--muted)}@media(max-width:720px){.hero{grid-template-columns:1fr}header,main,footer{padding:18px}}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.projects .panel{margin:0;display:flex;flex-direction:column}.projects .button{align-self:flex-start;margin-top:auto}.projects h2{font-size:1.25rem}.project-detail{scroll-margin-top:20px}.hero h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+.projects .panel{align-self:start}.projects figure{margin:4px 0 8px}.projects figure img{display:block;height:auto}.projects figcaption{margin-top:4px}
+</style>
+</head>
+<body>
+<header><a href="index.html"><strong>M0IVQ / Projects</strong></a><a href="https://github.com/m0ivq">GitHub profile</a></header>
+<main>
+<p><a href="index.html">← All projects</a></p>
+<section class="hero project-detail" id="amiga">
+<div><p class="muted">Retro computing · Amiga development</p><h2>Amiga Custom ROM Builder</h2><p>Build a custom 1 MiB Amiga Kickstart ROM or personalise an original 512 KiB ROM directly from Windows PowerShell. Developed for the A1200, with WinUAE testing and experimental PiStorm32-Lite USB support.</p>
+<div class="actions"><a class="button primary" href="https://github.com/m0ivq/AmigaCustomROMBuilder">Source code &amp; documentation</a><a class="button" href="https://github.com/m0ivq/AmigaCustomROMBuilder/archive/refs/heads/master.zip">Download ZIP</a></div></div>
+<figure><img src="https://raw.githubusercontent.com/m0ivq/AmigaCustomROMBuilder/master/docs/images/customised-kickstart.png" alt="Customised Kickstart 3.2 boot screen in WinUAE with personalised credits and floppy label"><figcaption>Kickstart 3.2 (47.96) in WinUAE. Screenshot by Simon M0IVQ; original artwork and branding belong to their respective rights holders.</figcaption></figure>
+</section>
+<section class="panel"><h2>What it does</h2><ul>
+<li>Assembles 1 MiB Kickstart ROMs with F8 and E0 banks, additional ROM-compatible modules and checksum validation.</li>
+<li>Personalises the boot credits and animated floppy disk label, independently or together.</li>
+<li>Supports personalisation-only 512 KiB builds without Capitoline.</li>
+<li>Prepares optional Emu68 USB components and provides conditional Neptune startup for PiStorm32-Lite.</li>
+<li>Retains timestamped output, build logs and input records without modifying the original ROM.</li></ul>
+<p>Recognised source headers: Kickstart 3.2 (47.96), 3.2.1 (47.102), 3.2.2 / 3.2.2.1 (47.111) and 3.2.3 (47.115). Optional patches also check the actual renderer layout.</p></section>
+<section class="panel"><h2>Getting started</h2><p>Requires Windows PowerShell 5.1 or PowerShell 7 on Windows and your own legally obtained, decoded, unmodified 512 KiB Kickstart 3.2.x ROM. Capitoline is installed locally for 1 MiB builds. No Python or Linux is required.</p>
+<pre><code>git clone https://github.com/m0ivq/AmigaCustomROMBuilder.git
+cd AmigaCustomROMBuilder
+.\Build-CustomROM.ps1</code></pre>
+<p>Run once to initialise the workspace, copy your original ROM into <code>ROMs</code>, then run again and select the ROM. Generated images are saved in <code>CustomROM-Output</code>.</p>
+<h3>Personalise your Kickstart</h3><pre><code>.\Build-CustomROM.ps1 -BootText "Custom Kickstart" -DiskLabel "Simon M0IVQ"
+.\Build-CustomROM.ps1 -NoCustom -DiskLabel "Simon M0IVQ"</code></pre>
+<p>See the <a href="https://github.com/m0ivq/AmigaCustomROMBuilder#readme">full documentation</a> for text limits, ROM layouts, dependency verification and command-line options.</p></section>
+<section class="panel"><h2>PiStorm USB support — experimental</h2><p>The optional workflow prepares nine ROM-compatible USB components for PiStorm32-Lite with Raspberry Pi 4B and compatible Emu68. It requires 7-Zip.</p><pre><code>.\Prepare-Emu68USB.ps1
+.\Build-CustomROM.ps1 -PatchUSB</code></pre><p>The conditional startup patch checks for <code>devicetree.resource</code> before invoking Neptune's original startup routine. The normal Kickstart screen has been confirmed in WinUAE with the guarded build; USB operation on real PiStorm hardware remains unverified.</p><a href="https://github.com/m0ivq/AmigaCustomROMBuilder/blob/master/USB-ROM.md">USB preparation and deployment guide</a></section>
+<section class="panel"><h2>Testing and compatibility</h2><ul><li>1 MiB builds booted in WinUAE with Kickstart 3.2 and 3.2.3.</li><li>Boot text and floppy label tested individually and together with 3.2 (47.96).</li><li>Personalised 512 KiB images visually tested in WinUAE with 3.2.</li><li>USB preparation and nine-module assembly successfully built on Windows.</li></ul><p>Real hardware, TheA1200, physical chip programming and USB-present startup still require validation. Separate F8/E0 output files are ROM banks, not interleaved physical chip images.</p></section>
+<section class="panel"><h2>Licence &amp; credits</h2><p>The original project code and documentation are released under the <a href="https://github.com/m0ivq/AmigaCustomROMBuilder/blob/master/LICENSE">Traditional Pub Public Licence (TPPL), Version 1.0</a>. Use, modify and distribute the code freely, including commercially. The honorary fee is a pint of real ale if our paths happen to cross — not a legal condition of use.</p><p>Thanks to the developers of Capitoline, Emu68 and Neptune. No Kickstart ROMs or third-party binaries are distributed by this project. The TPPL does not grant rights to third-party software, artwork or trademarks. See the <a href="https://github.com/m0ivq/AmigaCustomROMBuilder/blob/master/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p><p><a href="https://github.com/m0ivq/AmigaCustomROMBuilder/issues">Report an issue or suggest an improvement</a></p></section>
+</main><footer>Simon M0IVQ · Independent projects · <a href="https://github.com/m0ivq">GitHub</a></footer>
+</body></html>
