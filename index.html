@@ -17,51 +17,9 @@
 <h1>Projects by M0IVQ</h1>
 <p class="muted">Independent software, embedded electronics and retro computing.</p>
 <nav class="projects" aria-label="Project directory">
-<article class="panel"><p class="muted">Retro computing · PowerShell</p><h2>Amiga Custom ROM Builder</h2><figure><img src="https://raw.githubusercontent.com/m0ivq/AmigaCustomROMBuilder/master/docs/images/customised-kickstart.png" alt="Customised Kickstart 3.2 in WinUAE showing personalised boot credits and floppy label" width="640"><figcaption>Customised Kickstart in WinUAE</figcaption></figure><p>Build extended Kickstart ROMs and personalise the original boot screen.</p><a class="button" href="#amiga">Project details</a></article>
-<article class="panel"><p class="muted">Embedded firmware · Zephyr</p><h2>nRF52840 USB Credential Keyboard</h2><p>Button-operated USB HID keyboard firmware for the Makerdiary dongle.</p><a class="button" href="#dongle">Project details</a></article>
-<article class="panel"><p class="muted">Virtual reality · Python · WebXR</p><h2>EyeOpener</h2><p>Experimental binocular vision and visual perception research platform.</p><a class="button" href="#eyeopener">Project details</a></article>
+<article class="panel"><p class="muted">Retro computing · PowerShell</p><h2>Amiga Custom ROM Builder</h2><figure><img src="https://raw.githubusercontent.com/m0ivq/AmigaCustomROMBuilder/master/docs/images/customised-kickstart.png" alt="Customised Kickstart 3.2 in WinUAE showing personalised boot credits and floppy label" width="640"><figcaption>Customised Kickstart in WinUAE</figcaption></figure><p>Build extended Kickstart ROMs and personalise the original boot screen.</p><a class="button" href="amiga.html">Project details</a></article>
+<article class="panel"><p class="muted">Embedded firmware · Zephyr</p><h2>nRF52840 USB Credential Keyboard</h2><p>Button-operated USB HID keyboard firmware for the Makerdiary dongle.</p><a class="button" href="nrf52840.html">Project details</a></article>
+<article class="panel"><p class="muted">Virtual reality · Python · WebXR</p><h2>EyeOpener</h2><p>Experimental binocular vision and visual perception research platform.</p><a class="button" href="eyeopener.html">Project details</a></article>
 </nav>
-<section class="hero project-detail" id="amiga">
-<div><p class="muted">Retro computing · Amiga development</p><h2>Amiga Custom ROM Builder</h2><p>Build a custom 1 MiB Amiga Kickstart ROM or personalise an original 512 KiB ROM directly from Windows PowerShell. Developed for the A1200, with WinUAE testing and experimental PiStorm32-Lite USB support.</p>
-<div class="actions"><a class="button primary" href="https://github.com/m0ivq/AmigaCustomROMBuilder">Source code &amp; documentation</a><a class="button" href="https://github.com/m0ivq/AmigaCustomROMBuilder/archive/refs/heads/master.zip">Download ZIP</a></div></div>
-<figure><img src="https://raw.githubusercontent.com/m0ivq/AmigaCustomROMBuilder/master/docs/images/customised-kickstart.png" alt="Customised Kickstart 3.2 boot screen in WinUAE with personalised credits and floppy label"><figcaption>Kickstart 3.2 (47.96) in WinUAE. Screenshot by Simon M0IVQ; original artwork and branding belong to their respective rights holders.</figcaption></figure>
-</section>
-<section class="panel"><h2>What it does</h2><ul>
-<li>Assembles 1 MiB Kickstart ROMs with F8 and E0 banks, additional ROM-compatible modules and checksum validation.</li>
-<li>Personalises the boot credits and animated floppy disk label, independently or together.</li>
-<li>Supports personalisation-only 512 KiB builds without Capitoline.</li>
-<li>Prepares optional Emu68 USB components and provides conditional Neptune startup for PiStorm32-Lite.</li>
-<li>Retains timestamped output, build logs and input records without modifying the original ROM.</li></ul>
-<p>Recognised source headers: Kickstart 3.2 (47.96), 3.2.1 (47.102), 3.2.2 / 3.2.2.1 (47.111) and 3.2.3 (47.115). Optional patches also check the actual renderer layout.</p></section>
-<section class="panel"><h2>Getting started</h2><p>Requires Windows PowerShell 5.1 or PowerShell 7 on Windows and your own legally obtained, decoded, unmodified 512 KiB Kickstart 3.2.x ROM. Capitoline is installed locally for 1 MiB builds. No Python or Linux is required.</p>
-<pre><code>git clone https://github.com/m0ivq/AmigaCustomROMBuilder.git
-cd AmigaCustomROMBuilder
-.\Build-CustomROM.ps1</code></pre>
-<p>Run once to initialise the workspace, copy your original ROM into <code>ROMs</code>, then run again and select the ROM. Generated images are saved in <code>CustomROM-Output</code>.</p>
-<h3>Personalise your Kickstart</h3><pre><code>.\Build-CustomROM.ps1 -BootText "Custom Kickstart" -DiskLabel "Simon M0IVQ"
-.\Build-CustomROM.ps1 -NoCustom -DiskLabel "Simon M0IVQ"</code></pre>
-<p>See the <a href="https://github.com/m0ivq/AmigaCustomROMBuilder#readme">full documentation</a> for text limits, ROM layouts, dependency verification and command-line options.</p></section>
-<section class="panel"><h2>PiStorm USB support — experimental</h2><p>The optional workflow prepares nine ROM-compatible USB components for PiStorm32-Lite with Raspberry Pi 4B and compatible Emu68. It requires 7-Zip.</p><pre><code>.\Prepare-Emu68USB.ps1
-.\Build-CustomROM.ps1 -PatchUSB</code></pre><p>The conditional startup patch checks for <code>devicetree.resource</code> before invoking Neptune's original startup routine. The normal Kickstart screen has been confirmed in WinUAE with the guarded build; USB operation on real PiStorm hardware remains unverified.</p><a href="https://github.com/m0ivq/AmigaCustomROMBuilder/blob/master/USB-ROM.md">USB preparation and deployment guide</a></section>
-<section class="panel"><h2>Testing and compatibility</h2><ul><li>1 MiB builds booted in WinUAE with Kickstart 3.2 and 3.2.3.</li><li>Boot text and floppy label tested individually and together with 3.2 (47.96).</li><li>Personalised 512 KiB images visually tested in WinUAE with 3.2.</li><li>USB preparation and nine-module assembly successfully built on Windows.</li></ul><p>Real hardware, TheA1200, physical chip programming and USB-present startup still require validation. Separate F8/E0 output files are ROM banks, not interleaved physical chip images.</p></section>
-<section class="panel"><h2>Licence &amp; credits</h2><p>The original project code and documentation are released under the <a href="https://github.com/m0ivq/AmigaCustomROMBuilder/blob/master/LICENSE">Traditional Pub Public Licence (TPPL), Version 1.0</a>. Use, modify and distribute the code freely, including commercially. The honorary fee is a pint of real ale if our paths happen to cross — not a legal condition of use.</p><p>Thanks to the developers of Capitoline, Emu68 and Neptune. No Kickstart ROMs or third-party binaries are distributed by this project. The TPPL does not grant rights to third-party software, artwork or trademarks. See the <a href="https://github.com/m0ivq/AmigaCustomROMBuilder/blob/master/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p><p><a href="https://github.com/m0ivq/AmigaCustomROMBuilder/issues">Report an issue or suggest an improvement</a></p></section>
-<section class="panel project-detail" id="dongle">
-<p class="muted">Embedded firmware · C · Zephyr RTOS</p>
-<h2>nRF52840 USB Credential Keyboard</h2>
-<p>Firmware for the Makerdiary nRF52840 MDK USB Dongle that turns the device into a button-operated USB HID keyboard for entering locally configured credentials.</p>
-<ul><li>Explicit long-press arming with LED status indication.</li><li>Single- and double-tap credential entry modes.</li><li>Automatic disarming after 20 minutes.</li><li>Zephyr build workflow and UF2 firmware deployment.</li></ul>
-<p><strong>Security note:</strong> Credentials are stored as readable text in firmware flash and may be extracted by someone with physical access. This is not a secure password manager or FIDO authentication device. Test keyboard layout compatibility before use.</p>
-<div class="actions"><a class="button primary" href="https://github.com/m0ivq/nRF52840MDK_Dongle">Source code &amp; setup guide</a><a class="button" href="https://github.com/m0ivq/nRF52840MDK_Dongle/archive/refs/heads/master.zip">Download ZIP</a></div>
-</section>
-<section class="panel project-detail" id="eyeopener">
-<p class="muted">Virtual reality · Python · Flask · WebXR</p>
-<h2>EyeOpener</h2>
-<p>An experimental binocular vision research platform for VR headsets such as Meta Quest, exploring visual suppression, image alignment and stereoscopic stimuli through independent per-eye rendering.</p>
-<h3>Current proof of concept</h3><ul><li>Independent left and right eye rendering.</li><li>Live image position adjustment and per-eye brightness control.</li><li>Real-time binocular calibration.</li><li>USB development workflow using Python and WebXR.</li></ul>
-<h3>Development roadmap</h3><p>Additional calibration controls, profiles, experimental visual exercises, session logging and a standalone Quest application. These are planned features, not current capabilities.</p>
-<p><strong>Research disclaimer:</strong> EyeOpener is experimental, has not been clinically validated and is not a medical device. It is intended for research, education and software development, not diagnosis or treatment.</p>
-<p>Released under the <a href="https://github.com/m0ivq/EyeOpener-py/blob/main/LICENSE">Apache License 2.0</a>. Contributions from developers and researchers are welcome.</p>
-<div class="actions"><a class="button primary" href="https://github.com/m0ivq/EyeOpener-py">Source code &amp; documentation</a><a class="button" href="https://github.com/m0ivq/EyeOpener-py/archive/refs/heads/main.zip">Download ZIP</a><a class="button" href="https://github.com/m0ivq/EyeOpener-py/blob/main/DISCLAIMER.md">Full disclaimer</a></div>
-</section>
 </main><footer>Simon M0IVQ · Independent projects · <a href="https://github.com/m0ivq">GitHub</a></footer>
 </body></html>
